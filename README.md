@@ -59,21 +59,17 @@ HSE (外部 8MHz 晶振)─┘                     └── APB2 (≤72MHz, GPI
 
 ## 踩坑记录
 
-### 1. Keil4 无法开发 STM32
-
-Keil4 (C51) 只认 8051 内核。STM32 是 ARM Cortex-M3，必须用 Keil MDK (Keil5)。
-
-### 2. 烧录成功但不运行 — 程序卡在 SystemInit()
+### 1. 烧录成功但不运行 — 程序卡在 SystemInit()
 
 `system_stm32f10x.c` 中的 `SetSysClockTo72()` 开启 HSE 并等待 PLL 锁定。廉价 Blue Pill / 野火板子的外部 8MHz 晶振不稳定 → PLL 锁不住 → `while(PLLRDY==0)` 死循环 → main() 永远执行不到。
 
 **解决**：注释掉 `#define SYSCLK_FREQ_72MHz`，使用内部 HSI 8MHz。
 
-### 3. LED 亮不了 — GPIO 时钟未开
+### 2. LED 亮不了 — GPIO 时钟未开
 
 `RCC_APB2PeriphClockCmd()` 虽已调用，但程序在调用前就卡死了。通过 Keil5 硬件调试 → Peripherals → System Viewer → RCC → APB2ENR 发现 bit4 (IOPCEN) = 0。
 
-### 4. LED 不在 PC13 上
+### 3. LED 不在 PC13 上
 
 野火初款核心板的用户 LED 连接在 **GPIOA** 而非 PC13（标准 Blue Pill 的接法）。通过调试器手动将所有 GPIO 全部配置为推挽输出并拉低定位到 GPIOA。具体引脚号待确认。
 

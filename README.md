@@ -89,8 +89,4 @@ Keil4 (C51) 只认 8051 内核。STM32 是 ARM Cortex-M3，必须用 Keil MDK (K
 
 ## 学习资源
 
-- [RM0008] STM32F103xx Reference Manual — 所有外设寄存器的权威文档
-- [DS5319] STM32F103x8/xB Datasheet — 电气特性、引脚定义
 - 《STM32库开发实战指南》 — 基于标准外设库
-- [野火大学堂](http://t.cn/AiBxjH7O) — 野火官方资料下载客户端
-- [野火初款原理图](https://pan.baidu.com/s/13gVFqsTrItBf3kEt--j7qA?pwd=sqe6) — 提取码 sqe6

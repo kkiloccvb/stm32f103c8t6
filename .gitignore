@@ -1,0 +1,30 @@
+# Keil5 build artifacts
+*.uvgui.*
+*.uvopt
+*.uvproj
+*.bak
+*.dep
+*.crf
+*.d
+*.o
+*.axf
+*.hex
+*.lnp
+*.lst
+*.htm
+*.build_log.htm
+*.iex
+*.tra
+*.map
+*.bin
+
+# Object / listing directories
+Objects/
+Listings/
+RTE/
+DebugConfig/
+
+# Editor backups
+*~
+*.swp
+*.orig
